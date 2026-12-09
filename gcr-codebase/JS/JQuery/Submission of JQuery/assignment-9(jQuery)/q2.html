@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q2 - Product Highlight | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .product {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .product h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+      padding-right: 2rem;
+    }
+
+    .price {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .price s {
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 0.35rem;
+    }
+
+    .specs {
+      display: none;
+      list-style: disc;
+      padding-left: 1.1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .product.highlight {
+      background: #fefce8;
+      border-color: #facc15;
+    }
+
+    /* added by jQuery attribute selector on load */
+    .product.discounted {
+      border-left: 5px solid var(--success);
+    }
+
+    .sale-tag {
+      display: inline-block;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-bottom: 0.4rem;
+    }
+
+    .stock-out {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .fav {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: #cbd5e1;
+      padding: 0;
+    }
+
+    .fav.selected {
+      color: #e11d48;
+    }
+
+    .add-cart {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q2 — Product Highlight</h1>
+      <p>Click a card to highlight it, hover to see specs, use ♥ to favourite. Green-edged cards are on discount.</p>
+    </header>
+
+    <main>
+      <section class="grid" id="product-grid">
+        <article class="product" data-discount="true" data-stock="in">
+          <button class="fav" aria-label="Favourite">&#9829;</button>
+          <h3>Wireless Earbuds</h3>
+          <p class="price">₹1,499 <s>₹2,499</s></p>
+          <ul class="specs">
+            <li>Bluetooth 5.3</li>
+            <li>24h battery with case</li>
+            <li>IPX4 water resistant</li>
+          </ul>
+          <button class="add-cart">Add to Cart</button>
+        </article>
+
+        <article class="product" data-discount="false" data-stock="in">
+          <button class="fav" aria-label="Favourite">&#9829;</button>
+          <h3>Mechanical Keyboard</h3>
+          <p class="price">₹3,299</p>
+          <ul class="specs">
+            <li>Blue switches</li>
+            <li>RGB backlight</li>
+            <li>USB-C detachable cable</li>
+          </ul>
+          <button class="add-cart">Add to Cart</button>
+        </article>
+
+        <article class="product" data-discount="true" data-stock="out">
+          <button class="fav" aria-label="Favourite">&#9829;</button>
+          <h3>Smart Watch</h3>
+          <p class="price">₹2,999 <s>₹4,999</s></p>
+          <ul class="specs">
+            <li>1.4" AMOLED display</li>
+            <li>Heart rate + SpO2</li>
+            <li>7 day battery</li>
+          </ul>
+          <p class="stock-out">Out of stock</p>
+          <button class="add-cart">Add to Cart</button>
+        </article>
+
+        <article class="product" data-discount="false" data-stock="in">
+          <button class="fav" aria-label="Favourite">&#9829;</button>
+          <h3>Laptop Backpack</h3>
+          <p class="price">₹1,199</p>
+          <ul class="specs">
+            <li>Fits 15.6" laptop</li>
+            <li>Water repellent fabric</li>
+            <li>USB charging port</li>
+          </ul>
+          <button class="add-cart">Add to Cart</button>
+        </article>
+
+        <article class="product" data-discount="false" data-stock="out">
+          <button class="fav" aria-label="Favourite">&#9829;</button>
+          <h3>Portable SSD 1TB</h3>
+          <p class="price">₹6,499</p>
+          <ul class="specs">
+            <li>Up to 1050 MB/s</li>
+            <li>USB 3.2 Gen 2</li>
+            <li>Shock resistant</li>
+          </ul>
+          <p class="stock-out">Out of stock</p>
+          <button class="add-cart">Add to Cart</button>
+        </article>
+
+        <article class="product" data-discount="true" data-stock="in">
+          <button class="fav" aria-label="Favourite">&#9829;</button>
+          <h3>USB-C Hub</h3>
+          <p class="price">₹899 <s>₹1,399</s></p>
+          <ul class="specs">
+            <li>HDMI 4K output</li>
+            <li>3x USB-A ports</li>
+            <li>SD card reader</li>
+          </ul>
+          <button class="add-cart">Add to Cart</button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q2.js"></script>
+</body>
+</html>

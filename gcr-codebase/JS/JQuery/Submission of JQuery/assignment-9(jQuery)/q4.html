@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q4 - Special Offer Banner | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .banner {
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .banner h3 {
+      font-size: 1.15rem;
+    }
+
+    .banner p {
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    .banner-1 { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+    .banner-2 { background: linear-gradient(135deg, #db2777, #f97316); }
+    .banner-3 { background: linear-gradient(135deg, #059669, #0d9488); }
+    .banner-4 { background: linear-gradient(135deg, #b45309, #ca8a04); }
+    .banner-5 { background: linear-gradient(135deg, #0f172a, #475569); }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .control-row label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    select {
+      font: inherit;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    #rotator {
+      position: relative;
+      min-height: 96px;
+    }
+
+    #rotator .banner {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      display: none;
+    }
+
+    #rotator .banner:first-child {
+      display: block;
+    }
+
+    .rotator-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q4 — Special Offer Banner</h1>
+      <p>Pick a banner, then try the different jQuery effects on it. The rotator below changes every 5 seconds.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Auto Rotator</h2>
+        <div id="rotator"></div>
+        <div class="rotator-meta">
+          <span id="rotator-count">Offer 1 of 5</span>
+          <button id="pause-rotator" class="secondary">Pause</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Effect Controls</h2>
+
+        <div class="control-row">
+          <label for="target-banner">Target banner:</label>
+          <select id="target-banner">
+            <option value="1">1 - Festive Sale</option>
+            <option value="2">2 - Flash Deal</option>
+            <option value="3">3 - Free Shipping</option>
+            <option value="4">4 - Student Offer</option>
+            <option value="5">5 - Members Only</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-hide">Hide</button>
+          <button id="btn-show">Show All</button>
+          <button id="btn-slide-up" class="secondary">Slide Up</button>
+          <button id="btn-slide-down" class="secondary">Slide Down</button>
+          <button id="btn-slide-toggle" class="secondary">Slide Toggle</button>
+          <button id="btn-fade-out" class="secondary">Fade Out</button>
+          <button id="btn-fade-in" class="secondary">Fade In</button>
+        </div>
+
+        <div id="banner-list">
+          <article class="banner banner-1" data-id="1">
+            <h3>Festive Sale — Up to 60% off</h3>
+            <p>Electronics, fashion and home. Ends Sunday midnight.</p>
+          </article>
+          <article class="banner banner-2" data-id="2">
+            <h3>Flash Deal — ₹999 headphones</h3>
+            <p>Only for the next 2 hours, while stocks last.</p>
+          </article>
+          <article class="banner banner-3" data-id="3">
+            <h3>Free Shipping on all orders</h3>
+            <p>No minimum order value this week.</p>
+          </article>
+          <article class="banner banner-4" data-id="4">
+            <h3>Student Offer — Extra 10% off</h3>
+            <p>Verify with your college email ID at checkout.</p>
+          </article>
+          <article class="banner banner-5" data-id="5">
+            <h3>Members Only — Early access</h3>
+            <p>Prime members get new launches 24 hours early.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q4.js"></script>
+</body>
+</html>

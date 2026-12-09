@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q3 - Interactive FAQ | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      background: #fff;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .faq-question {
+      padding: 0.9rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      transition: color 0.15s;
+    }
+
+    .faq-question::after {
+      content: "+";
+      color: var(--muted);
+    }
+
+    .faq-question.hovered {
+      color: var(--primary);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 1rem 1rem;
+      color: #334155;
+    }
+
+    .faq-answer label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0.75rem 0 0.25rem;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q3 — Interactive FAQ</h1>
+      <p>Frequently asked questions about this jQuery course.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <p class="hint">Click a question to open it. Double-click any question to collapse everything.</p>
+
+        <article class="faq-item">
+          <div class="faq-question">What is jQuery?</div>
+          <div class="faq-answer">
+            <p>jQuery is a small JavaScript library that makes DOM selection, events, effects and AJAX much shorter to write.</p>
+            <label for="note-1">Was this helpful? Leave a note</label>
+            <input type="text" id="note-1" class="faq-note" placeholder="Your note...">
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <div class="faq-question">Do I still need to know plain JavaScript?</div>
+          <div class="faq-answer">
+            <p>Yes. jQuery is just JavaScript underneath, so understanding the basics helps you debug jQuery code.</p>
+            <label for="note-2">Was this helpful? Leave a note</label>
+            <input type="text" id="note-2" class="faq-note" placeholder="Your note...">
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <div class="faq-question">What does $(document).ready() do?</div>
+          <div class="faq-answer">
+            <p>It waits until the HTML is fully parsed before running your code, so the elements you select actually exist.</p>
+            <label for="note-3">Was this helpful? Leave a note</label>
+            <input type="text" id="note-3" class="faq-note" placeholder="Your note...">
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <div class="faq-question">What is the difference between .text() and .html()?</div>
+          <div class="faq-answer">
+            <p>.text() treats the value as plain text, while .html() parses it as HTML markup.</p>
+            <label for="note-4">Was this helpful? Leave a note</label>
+            <input type="text" id="note-4" class="faq-note" placeholder="Your note...">
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <div class="faq-question">How do I include jQuery in a page?</div>
+          <div class="faq-answer">
+            <p>Add a script tag pointing at the jQuery CDN (or a local file) before your own script file.</p>
+            <label for="note-5">Was this helpful? Leave a note</label>
+            <input type="text" id="note-5" class="faq-note" placeholder="Your note...">
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <div class="faq-question">What is event delegation?</div>
+          <div class="faq-answer">
+            <p>Attaching one handler to a parent with .on(event, selector, fn) so it also works for children added later.</p>
+            <label for="note-6">Was this helpful? Leave a note</label>
+            <input type="text" id="note-6" class="faq-note" placeholder="Your note...">
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q3.js"></script>
+</body>
+</html>

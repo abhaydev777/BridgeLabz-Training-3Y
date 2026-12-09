@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Assignment 9 - Submission of jQuery | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .q-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .q-list a {
+      display: block;
+      height: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .q-list a:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .q-list strong {
+      display: block;
+      margin: 0.35rem 0 0.25rem;
+    }
+
+    .q-list span.desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Assignment 9 — Submission of jQuery (Lec 27-29)</h1>
+      <p>Abhay Pratap Singh · All pages use jQuery 3.7.1 from the official CDN (Q9 also loads 1.12.4).</p>
+    </header>
+
+    <main>
+      <nav aria-label="Assignment questions">
+        <ul class="q-list">
+          <li><a href="q1.html"><span class="badge">Q1</span><strong>Welcome Page Greeting</strong><span class="desc">Time-based greeting, quotes, toggle and alert.</span></a></li>
+          <li><a href="q2.html"><span class="badge">Q2</span><strong>Product Highlight</strong><span class="desc">Card highlight, hover details, favourites, stock check.</span></a></li>
+          <li><a href="q3.html"><span class="badge">Q3</span><strong>Interactive FAQ</strong><span class="desc">slideToggle accordion, dblclick collapse, focus/blur.</span></a></li>
+          <li><a href="q4.html"><span class="badge">Q4</span><strong>Special Offer Banner</strong><span class="desc">hide/show, slide, fade and an auto rotator.</span></a></li>
+          <li><a href="q5.html"><span class="badge">Q5</span><strong>Team Members Directory</strong><span class="desc">DOM traversal with siblings, next, children, parent, find.</span></a></li>
+          <li><a href="q6.html"><span class="badge">Q6</span><strong>Event Subscription Panel</strong><span class="desc">Event delegation, .off() and status toasts.</span></a></li>
+          <li><a href="q7.html"><span class="badge">Q7</span><strong>Search Courses</strong><span class="desc">Live keyup filter, keyword highlight, match counter.</span></a></li>
+          <li><a href="q8.html"><span class="badge">Q8</span><strong>Dynamic Blog Posts</strong><span class="desc">append, prepend, remove, before/after tags, keyword filter.</span></a></li>
+          <li><a href="q9.html"><span class="badge">Q9</span><strong>Multi-jQuery Widgets</strong><span class="desc">Two jQuery versions side by side with noConflict().</span></a></li>
+          <li><a href="q10.html"><span class="badge">Q10</span><strong>Registration Form Validation</strong><span class="desc">Name, email (format + unique) and password checks.</span></a></li>
+        </ul>
+      </nav>
+    </main>
+
+    <footer class="page-footer">
+      <p>&copy; 2026 Abhay Pratap Singh · BridgeLabz Training</p>
+    </footer>
+  </div>
+</body>
+</html>

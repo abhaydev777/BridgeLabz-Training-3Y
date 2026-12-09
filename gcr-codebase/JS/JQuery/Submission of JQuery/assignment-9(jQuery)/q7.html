@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q7 - Search Courses | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .search-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .search-row input {
+      flex: 1;
+    }
+
+    #match-count {
+      margin-bottom: 1rem;
+    }
+
+    .course {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .course .level {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .course h3 {
+      font-size: 1.05rem;
+      margin: 0.25rem 0;
+    }
+
+    .course p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    mark.hl {
+      background: #fde047;
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    #no-results {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q7 — Search Courses</h1>
+      <p>Start typing to filter the catalog. Matching words are highlighted.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="search-row">
+          <input type="search" id="course-search" placeholder="Search e.g. JavaScript, design, data..." aria-label="Search courses">
+          <button id="clear-search" class="secondary">Clear Search</button>
+        </div>
+        <span id="match-count" class="badge">Showing 8 of 8 courses</span>
+      </section>
+
+      <section class="grid" id="course-list">
+        <article class="course">
+          <span class="level">Beginner</span>
+          <h3 class="searchable">JavaScript Fundamentals</h3>
+          <p class="searchable">Variables, loops, functions and the DOM from scratch.</p>
+        </article>
+        <article class="course">
+          <span class="level">Beginner</span>
+          <h3 class="searchable">jQuery Essentials</h3>
+          <p class="searchable">Selectors, events, effects and AJAX with jQuery.</p>
+        </article>
+        <article class="course">
+          <span class="level">Intermediate</span>
+          <h3 class="searchable">React for Web Apps</h3>
+          <p class="searchable">Components, hooks and state management using JavaScript.</p>
+        </article>
+        <article class="course">
+          <span class="level">Beginner</span>
+          <h3 class="searchable">HTML &amp; CSS Layouts</h3>
+          <p class="searchable">Flexbox, grid and responsive design patterns.</p>
+        </article>
+        <article class="course">
+          <span class="level">Intermediate</span>
+          <h3 class="searchable">Python for Data Analysis</h3>
+          <p class="searchable">Pandas, NumPy and charts for real data sets.</p>
+        </article>
+        <article class="course">
+          <span class="level">Advanced</span>
+          <h3 class="searchable">Node.js &amp; Express APIs</h3>
+          <p class="searchable">Build REST APIs and connect them to a database.</p>
+        </article>
+        <article class="course">
+          <span class="level">Beginner</span>
+          <h3 class="searchable">UI/UX Design Basics</h3>
+          <p class="searchable">Wireframes, prototypes and usability testing.</p>
+        </article>
+        <article class="course">
+          <span class="level">Advanced</span>
+          <h3 class="searchable">SQL &amp; Database Design</h3>
+          <p class="searchable">Joins, indexes, normalisation and query tuning.</p>
+        </article>
+      </section>
+
+      <p id="no-results">No courses match your search.</p>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q7.js"></script>
+</body>
+</html>

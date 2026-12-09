@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q10 - Registration Form Validation | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .error {
+      display: block;
+      min-height: 1.1rem;
+      color: var(--danger);
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    #success-banner {
+      display: none;
+      background: var(--success-soft);
+      color: #14532d;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    #registered-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    #registered-list li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--border);
+      word-break: break-all;
+    }
+
+    #registered-list li:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q10 — Registration Form Validation</h1>
+      <p>All fields are checked with jQuery before the form is accepted.</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Create an account</h2>
+        <div id="success-banner" role="status"></div>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" autocomplete="name">
+            <span class="error" id="name-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+            <span class="error" id="email-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="new-password">
+            <span class="hint">At least 8 characters.</span>
+            <span class="error" id="password-error"></span>
+          </div>
+
+          <button type="submit">Register</button>
+          <button type="reset" class="secondary" id="reset-btn">Reset</button>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h2>Already registered</h2>
+        <p class="hint" style="margin-bottom:0.5rem;">These emails are taken.</p>
+        <ul id="registered-list">
+          <li>abhay@example.com</li>
+          <li>riya.sharma@example.com</li>
+          <li>aman.verma@example.com</li>
+          <li>neha.gupta@example.com</li>
+          <li>student@bridgelabz.test</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q10.js"></script>
+</body>
+</html>

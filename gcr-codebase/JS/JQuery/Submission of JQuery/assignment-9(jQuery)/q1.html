@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q1 - Welcome Page Greeting | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    #welcome-box {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dbeafe, #ede9fe);
+      margin-bottom: 1rem;
+    }
+
+    #greeting {
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    #greeting:hover {
+      color: var(--primary);
+    }
+
+    #sub-text {
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q1 — Welcome Page Greeting</h1>
+      <p>Greeting changes with the time of day. Click the heading to see it in an alert.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="btn-row">
+          <button id="change-greeting">Change Greeting</button>
+          <button id="toggle-welcome" class="secondary">Toggle Welcome</button>
+        </div>
+
+        <article id="welcome-box">
+          <h2 id="greeting">Loading...</h2>
+          <p id="sub-text"></p>
+        </article>
+
+        <p class="hint">Tip: "Change Greeting" cycles through quotes and then goes back to the time greeting.</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q1.js"></script>
+</body>
+</html>

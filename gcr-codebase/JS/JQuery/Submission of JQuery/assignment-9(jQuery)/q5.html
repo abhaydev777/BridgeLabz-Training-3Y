@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q5 - Team Members Directory | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .org {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .department {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .dept-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+
+    .dept-header h2 {
+      font-size: 1.05rem;
+    }
+
+    .collapse-btn {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.6rem;
+    }
+
+    .manager {
+      margin: 1rem 1rem 0.5rem;
+      padding: 0.75rem;
+      border: 2px dashed var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .manager small,
+    .employee small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .team {
+      list-style: none;
+      padding: 0.5rem 1rem 1rem 2rem;
+      border-left: 2px solid var(--border);
+      margin-left: 1.5rem;
+    }
+
+    .member {
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .employee {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: default;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .employee.report-highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .employee.random-pick {
+      background: #fde68a;
+      border-color: var(--warning);
+      font-weight: 700;
+    }
+
+    .employee.sibling-highlight {
+      background: var(--warning-soft);
+    }
+
+    .contact {
+      display: none;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.75rem;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q5 — Team Members Directory</h1>
+      <p>Click a manager or department header, hover an employee for contact info, or pick a random employee.</p>
+    </header>
+
+    <main>
+      <div class="btn-row">
+        <button id="random-employee">Highlight Random Employee</button>
+        <button id="clear-highlights" class="secondary">Clear Highlights</button>
+      </div>
+
+      <div class="org">
+        <section class="department">
+          <div class="dept-header">
+            <h2>Engineering</h2>
+            <button class="collapse-btn secondary">Collapse</button>
+          </div>
+          <div class="manager">
+            <strong>Riya Sharma</strong>
+            <small>Engineering Manager</small>
+          </div>
+          <ul class="team">
+            <li class="member">
+              <div class="employee"><strong>Aman Verma</strong><small>Frontend Developer</small></div>
+              <div class="contact">aman.verma@company.test · Ext 201</div>
+            </li>
+            <li class="member">
+              <div class="employee"><strong>Neha Gupta</strong><small>Backend Developer</small></div>
+              <div class="contact">neha.gupta@company.test · Ext 202</div>
+            </li>
+            <li class="member">
+              <div class="employee"><strong>Karan Mehta</strong><small>QA Engineer</small></div>
+              <div class="contact">karan.mehta@company.test · Ext 203</div>
+            </li>
+            <li class="member">
+              <div class="employee"><strong>Sneha Iyer</strong><small>DevOps Engineer</small></div>
+              <div class="contact">sneha.iyer@company.test · Ext 204</div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="department">
+          <div class="dept-header">
+            <h2>Marketing</h2>
+            <button class="collapse-btn secondary">Collapse</button>
+          </div>
+          <div class="manager">
+            <strong>Vikram Singh</strong>
+            <small>Marketing Manager</small>
+          </div>
+          <ul class="team">
+            <li class="member">
+              <div class="employee"><strong>Pooja Nair</strong><small>Content Writer</small></div>
+              <div class="contact">pooja.nair@company.test · Ext 301</div>
+            </li>
+            <li class="member">
+              <div class="employee"><strong>Rahul Das</strong><small>SEO Analyst</small></div>
+              <div class="contact">rahul.das@company.test · Ext 302</div>
+            </li>
+            <li class="member">
+              <div class="employee"><strong>Ishita Roy</strong><small>Social Media Lead</small></div>
+              <div class="contact">ishita.roy@company.test · Ext 303</div>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q5.js"></script>
+</body>
+</html>

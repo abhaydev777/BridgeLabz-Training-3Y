@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q8 - Dynamic Blog Posts | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-row input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .keyword-btn {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+    }
+
+    #post-count {
+      margin-left: auto;
+    }
+
+    .blog-post {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+
+    .blog-post h3 {
+      font-size: 1.05rem;
+    }
+
+    .blog-post .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .blog-post.featured {
+      border: 2px solid var(--warning);
+      background: #fffbeb;
+    }
+
+    .blog-post.featured h3::before {
+      content: "★ Featured · ";
+      color: var(--warning);
+    }
+
+    .blog-post.new-post {
+      border-style: dashed;
+    }
+
+    .blog-post.keyword-match {
+      border-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .blog-post.keyword-dim {
+      opacity: 0.45;
+    }
+
+    .tag-before,
+    .tag-after {
+      display: flex;
+      gap: 0.35rem;
+      margin: 0 0 0.35rem 0.25rem;
+    }
+
+    .tag-after {
+      margin: -0.4rem 0 0.9rem 0.25rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .tag.category {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="index.html">&larr; All questions</a>
+      <h1>Q8 — Dynamic Blog Posts (Admin Panel)</h1>
+      <p>Manage the feed with append, prepend, remove, before and after.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Post Actions</h2>
+        <div class="btn-row">
+          <button id="add-post">Add New Post</button>
+          <button id="add-featured">Prepend Featured Post</button>
+          <button id="remove-last" class="danger">Remove Last Post</button>
+          <button id="add-tags" class="secondary">Add Tags</button>
+        </div>
+
+        <h2>Keyword Highlight</h2>
+        <div class="filter-row">
+          <input type="text" id="keyword" placeholder="Type a keyword..." aria-label="Keyword">
+          <button class="keyword-btn secondary" data-keyword="JavaScript">JavaScript</button>
+          <button class="keyword-btn secondary" data-keyword="jQuery">jQuery</button>
+          <button class="keyword-btn secondary" data-keyword="CSS">CSS</button>
+          <button class="keyword-btn secondary" data-keyword="">Clear</button>
+          <span id="post-count" class="badge">5 posts</span>
+        </div>
+      </section>
+
+      <section id="post-feed" aria-label="Blog posts">
+        <article class="blog-post" data-category="JavaScript" data-tags="basics,es6">
+          <h3>Understanding let, const and var</h3>
+          <p class="meta">By Abhay · 2 Dec 2026</p>
+          <p>A quick look at scope and hoisting in JavaScript and why const should be your default.</p>
+        </article>
+
+        <article class="blog-post" data-category="jQuery" data-tags="events,dom">
+          <h3>Event Delegation with jQuery .on()</h3>
+          <p class="meta">By Abhay · 4 Dec 2026</p>
+          <p>How one handler on a parent can manage clicks for elements that don't exist yet in jQuery.</p>
+        </article>
+
+        <article class="blog-post" data-category="CSS" data-tags="layout,grid">
+          <h3>CSS Grid in 10 Minutes</h3>
+          <p class="meta">By Abhay · 5 Dec 2026</p>
+          <p>Rows, columns and the fr unit explained with simple CSS examples.</p>
+        </article>
+
+        <article class="blog-post" data-category="Career" data-tags="internship,tips">
+          <h3>Preparing for Your First Internship</h3>
+          <p class="meta">By Abhay · 7 Dec 2026</p>
+          <p>Resume tips, small projects to build and what interviewers actually ask.</p>
+        </article>
+
+        <article class="blog-post" data-category="jQuery" data-tags="effects,animation">
+          <h3>Fade, Slide and Animate</h3>
+          <p class="meta">By Abhay · 8 Dec 2026</p>
+          <p>Making pages feel alive with jQuery effects and a bit of JavaScript timing.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 9 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="q8.js"></script>
+</body>
+</html>
