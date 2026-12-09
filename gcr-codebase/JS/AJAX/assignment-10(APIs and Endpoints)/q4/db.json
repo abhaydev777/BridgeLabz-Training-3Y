@@ -1,0 +1,112 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Riya Sharma",
+      "city": "Delhi"
+    },
+    {
+      "id": 2,
+      "name": "Aman Verma",
+      "city": "Lucknow"
+    },
+    {
+      "id": 3,
+      "name": "Neha Gupta",
+      "city": "Pune"
+    },
+    {
+      "id": 4,
+      "name": "Karan Mehta",
+      "city": "Mumbai"
+    },
+    {
+      "id": 5,
+      "name": "Sneha Iyer",
+      "city": "Chennai"
+    },
+    {
+      "id": 6,
+      "name": "Rahul Das",
+      "city": "Kolkata"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 2,
+      "amount": 3299,
+      "status": "delivered"
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "productId": 1,
+      "amount": 1499,
+      "status": "shipped"
+    },
+    {
+      "id": 3,
+      "userId": 3,
+      "productId": 4,
+      "amount": 2999,
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "productId": 5,
+      "amount": 1199,
+      "status": "delivered"
+    },
+    {
+      "id": 5,
+      "userId": 4,
+      "productId": 3,
+      "amount": 699,
+      "status": "cancelled"
+    },
+    {
+      "id": 6,
+      "userId": 5,
+      "productId": 2,
+      "amount": 3299,
+      "status": "shipped"
+    },
+    {
+      "id": 7,
+      "userId": 6,
+      "productId": 1,
+      "amount": 1499,
+      "status": "pending"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Earbuds",
+      "price": 1499
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Keyboard",
+      "price": 3299
+    },
+    {
+      "id": 3,
+      "name": "Wireless Mouse",
+      "price": 699
+    },
+    {
+      "id": 4,
+      "name": "Smart Watch",
+      "price": 2999
+    },
+    {
+      "id": 5,
+      "name": "Laptop Backpack",
+      "price": 1199
+    }
+  ]
+}

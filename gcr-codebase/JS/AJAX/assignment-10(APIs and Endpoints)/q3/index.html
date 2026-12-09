@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q3 - Task Manager With Filters | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .toolbar .field {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .request-url {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .request-url code {
+      color: var(--text);
+    }
+
+    #task-list {
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .task input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task label {
+      flex: 1;
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .task.completed label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .task.saving {
+      opacity: 0.6;
+    }
+
+    .priority {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .priority.High { background: var(--danger-soft); color: var(--danger); }
+    .priority.Medium { background: var(--warning-soft); color: var(--warning); }
+    .priority.Low { background: #f1f5f9; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="../index.html">&larr; All questions</a>
+      <h1>Q3 — Task Manager With Filters</h1>
+      <p>Filters are sent to the API as query parameters. Ticking a task saves it with a PATCH request.</p>
+      <span class="endpoint">GET http://localhost:3003/tasks?priority=High · PATCH /tasks/:id</span>
+    </header>
+
+    <main>
+      <section class="panel toolbar">
+        <div class="field">
+          <label for="filter">Show</label>
+          <select id="filter">
+            <option value="">All Tasks</option>
+            <option value="priority=Low">Low Priority</option>
+            <option value="priority=Medium">Medium Priority</option>
+            <option value="priority=High">High Priority</option>
+            <option value="completed=true">Completed</option>
+          </select>
+        </div>
+        <p class="request-url">Last request: <code id="last-url">-</code></p>
+      </section>
+
+      <div id="banner" class="banner" hidden role="status"></div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Loading tasks...</span>
+      </div>
+
+      <ul id="task-list" aria-label="Tasks"></ul>
+      <p id="empty" class="empty" hidden>No tasks match this filter.</p>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 10 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

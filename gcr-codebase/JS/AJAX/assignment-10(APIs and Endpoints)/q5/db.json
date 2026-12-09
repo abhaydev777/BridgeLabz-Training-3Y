@@ -1,0 +1,88 @@
+{
+  "timetable": [
+    {
+      "id": 1,
+      "day": "Monday",
+      "subject": "Web Technologies",
+      "faculty": "Dr. Anjali Rao",
+      "time": "09:00 - 10:00"
+    },
+    {
+      "id": 2,
+      "day": "Monday",
+      "subject": "Data Structures",
+      "faculty": "Prof. Sameer Khan",
+      "time": "10:15 - 11:15"
+    },
+    {
+      "id": 3,
+      "day": "Monday",
+      "subject": "Operating Systems",
+      "faculty": "Dr. Meera Joshi",
+      "time": "11:30 - 12:30"
+    },
+    {
+      "id": 4,
+      "day": "Tuesday",
+      "subject": "Database Management",
+      "faculty": "Prof. Rohit Bansal",
+      "time": "09:00 - 10:00"
+    },
+    {
+      "id": 5,
+      "day": "Tuesday",
+      "subject": "Computer Networks",
+      "faculty": "Dr. Kavita Nair",
+      "time": "10:15 - 11:15"
+    },
+    {
+      "id": 6,
+      "day": "Wednesday",
+      "subject": "Web Technologies Lab",
+      "faculty": "Dr. Anjali Rao",
+      "time": "09:00 - 11:00"
+    },
+    {
+      "id": 7,
+      "day": "Wednesday",
+      "subject": "Discrete Mathematics",
+      "faculty": "Prof. Alok Tiwari",
+      "time": "11:30 - 12:30"
+    },
+    {
+      "id": 8,
+      "day": "Thursday",
+      "subject": "Data Structures",
+      "faculty": "Prof. Sameer Khan",
+      "time": "09:00 - 10:00"
+    },
+    {
+      "id": 9,
+      "day": "Thursday",
+      "subject": "Software Engineering",
+      "faculty": "Dr. Pooja Arora",
+      "time": "10:15 - 11:15"
+    },
+    {
+      "id": 10,
+      "day": "Thursday",
+      "subject": "Operating Systems",
+      "faculty": "Dr. Meera Joshi",
+      "time": "11:30 - 12:30"
+    },
+    {
+      "id": 11,
+      "day": "Friday",
+      "subject": "Computer Networks Lab",
+      "faculty": "Dr. Kavita Nair",
+      "time": "09:00 - 11:00"
+    },
+    {
+      "id": 12,
+      "day": "Friday",
+      "subject": "Database Management",
+      "faculty": "Prof. Rohit Bansal",
+      "time": "11:30 - 12:30"
+    }
+  ]
+}

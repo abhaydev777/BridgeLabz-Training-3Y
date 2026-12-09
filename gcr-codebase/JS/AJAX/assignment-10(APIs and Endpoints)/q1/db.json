@@ -1,0 +1,52 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Earbuds",
+      "price": 1499,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=Wireless+Earbuds"
+    },
+    {
+      "id": 2,
+      "name": "Mechanical Keyboard",
+      "price": 3299,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=Mechanical+Keyboard"
+    },
+    {
+      "id": 3,
+      "name": "Wireless Mouse",
+      "price": 699,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=Wireless+Mouse"
+    },
+    {
+      "id": 4,
+      "name": "Smart Watch",
+      "price": 2999,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=Smart+Watch"
+    },
+    {
+      "id": 5,
+      "name": "Laptop Backpack",
+      "price": 1199,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=Laptop+Backpack"
+    },
+    {
+      "id": 6,
+      "name": "USB-C Hub",
+      "price": 899,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=USB-C+Hub"
+    },
+    {
+      "id": 7,
+      "name": "Bluetooth Speaker",
+      "price": 1799,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=Bluetooth+Speaker"
+    },
+    {
+      "id": 8,
+      "name": "Portable SSD 1TB",
+      "price": 6499,
+      "image": "https://placehold.co/300x200/dbeafe/1e3a8a/png?text=Portable+SSD+1TB"
+    }
+  ]
+}

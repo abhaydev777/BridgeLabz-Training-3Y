@@ -1,0 +1,46 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Finish jQuery assignment",
+      "priority": "High",
+      "completed": true
+    },
+    {
+      "id": 2,
+      "title": "Revise JavaScript promises",
+      "priority": "High",
+      "completed": false
+    },
+    {
+      "id": 3,
+      "title": "Read about REST APIs",
+      "priority": "Medium",
+      "completed": false
+    },
+    {
+      "id": 4,
+      "title": "Practice CSS grid layouts",
+      "priority": "Medium",
+      "completed": true
+    },
+    {
+      "id": 5,
+      "title": "Clean up GitHub repo",
+      "priority": "Low",
+      "completed": false
+    },
+    {
+      "id": 6,
+      "title": "Update resume",
+      "priority": "Low",
+      "completed": true
+    },
+    {
+      "id": 7,
+      "title": "Prepare for mid-sem viva",
+      "priority": "High",
+      "completed": false
+    }
+  ]
+}

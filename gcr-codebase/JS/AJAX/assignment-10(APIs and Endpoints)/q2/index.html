@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q2 - Employee Status Dashboard | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.role {
+      color: var(--muted);
+    }
+
+    tr.saving {
+      opacity: 0.7;
+    }
+
+    /* toggle switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.2s;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+
+    .switch[aria-checked="true"] {
+      background: var(--success);
+    }
+
+    .switch[aria-checked="true"]::after {
+      transform: translateX(20px);
+    }
+
+    .test-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .test-row label {
+      display: inline;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="../index.html">&larr; All questions</a>
+      <h1>Q2 — Employee Status Dashboard</h1>
+      <p>Toggle an employee's status. The UI changes instantly and rolls back if the save fails.</p>
+      <span class="endpoint">GET / PATCH http://localhost:3002/employees/:id</span>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" hidden role="status"></div>
+
+      <div class="test-row">
+        <input type="checkbox" id="simulate-fail">
+        <label for="simulate-fail">Simulate failed PATCH (sends it to a wrong id so the server returns 404)</label>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Loading employees...</span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="employee-table" hidden>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Toggle</th>
+            </tr>
+          </thead>
+          <tbody id="employee-body"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 10 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

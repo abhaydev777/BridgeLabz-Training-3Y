@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Assignment 10 - APIs and Endpoints | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .q-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .q-list a {
+      display: block;
+      height: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .q-list a:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .q-list strong {
+      display: block;
+      margin: 0.35rem 0 0.2rem;
+    }
+
+    .q-list .desc {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      margin-right: 0.3rem;
+    }
+
+    .status-dot.up {
+      background: var(--success);
+    }
+
+    .status-dot.down {
+      background: var(--danger);
+    }
+
+    .port {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Assignment 10 — Submission of APIs and Endpoints</h1>
+      <p>Abhay Pratap Singh · Every question has its own <code>db.json</code> and its own json-server port.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2 style="font-size:1.1rem;">How to run</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">From this folder, start all six servers, then open any question below.</p>
+        <pre>./start-servers.sh
+
+# or one at a time, e.g. Q1:
+npx json-server@0.17.4 --watch q1/db.json --port 3001</pre>
+      </section>
+
+      <nav aria-label="Assignment questions">
+        <ul class="q-list">
+          <li><a href="q1/index.html" data-port="3001"><span class="badge">Q1</span><strong>Real-Time Live Search</strong><span class="desc">jQuery $.ajax GET with ?q= and debounce.</span><span class="port"><span class="status-dot"></span>localhost:3001</span></a></li>
+          <li><a href="q2/index.html" data-port="3002"><span class="badge">Q2</span><strong>Employee Status Dashboard</strong><span class="desc">XMLHttpRequest GET + PATCH with rollback.</span><span class="port"><span class="status-dot"></span>localhost:3002</span></a></li>
+          <li><a href="q3/index.html" data-port="3003"><span class="badge">Q3</span><strong>Task Manager With Filters</strong><span class="desc">jQuery AJAX with query params + PATCH.</span><span class="port"><span class="status-dot"></span>localhost:3003</span></a></li>
+          <li><a href="q4/index.html" data-port="3004"><span class="badge">Q4</span><strong>Multi-API Dashboard</strong><span class="desc">fetch + Promise.all with skeleton loaders.</span><span class="port"><span class="status-dot"></span>localhost:3004</span></a></li>
+          <li><a href="q5/index.html" data-port="3005"><span class="badge">Q5</span><strong>College Timetable Viewer</strong><span class="desc">fetch with ?day= and an empty state.</span><span class="port"><span class="status-dot"></span>localhost:3005</span></a></li>
+          <li><a href="q6/index.html" data-port="3006"><span class="badge">Q6</span><strong>Registration With Duplicate Check</strong><span class="desc">Axios GET to check email, then POST.</span><span class="port"><span class="status-dot"></span>localhost:3006</span></a></li>
+        </ul>
+      </nav>
+    </main>
+
+    <footer class="page-footer">
+      <p>&copy; 2026 Abhay Pratap Singh · BridgeLabz Training</p>
+    </footer>
+  </div>
+
+  <script>
+    // small extra: ping each server so I can see which ones are running (green = up)
+    document.querySelectorAll(".q-list a").forEach(function (link) {
+      var dot = link.querySelector(".status-dot");
+      var port = link.dataset.port;
+
+      fetch("http://localhost:" + port + "/db")
+        .then(function (res) {
+          dot.classList.add(res.ok ? "up" : "down");
+        })
+        .catch(function () {
+          dot.classList.add("down");
+        });
+    });
+  </script>
+</body>
+</html>

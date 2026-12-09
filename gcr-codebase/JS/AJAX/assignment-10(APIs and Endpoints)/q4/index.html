@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q4 - Multi-API Dashboard | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 400;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .metric h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric .value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+      min-height: 3.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric .value.failed {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--danger);
+      padding-top: 0.9rem;
+    }
+
+    .metric .source {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    /* shimmer skeleton */
+    .skeleton {
+      display: block;
+      width: 60%;
+      height: 2.4rem;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    .loaded-at {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="../index.html">&larr; All questions</a>
+      <h1>Q4 — Multi-API Dashboard</h1>
+      <p>Three endpoints are fetched at the same time with <code>Promise.all</code>.</p>
+      <span class="endpoint">GET http://localhost:3004/users · /orders · /products</span>
+    </header>
+
+    <main>
+      <div class="controls">
+        <button id="reload">Reload Dashboard</button>
+        <label><input type="checkbox" id="simulate-fail"> Simulate Failed Endpoint (orders &rarr; /orders-broken)</label>
+      </div>
+
+      <div id="warning" class="banner warning" hidden role="alert">Some data could not be loaded.</div>
+
+      <section class="metrics" aria-live="polite">
+        <article class="metric">
+          <h2>Total Users</h2>
+          <div class="value" id="users-count"></div>
+          <span class="source">/users</span>
+        </article>
+        <article class="metric">
+          <h2>Total Orders</h2>
+          <div class="value" id="orders-count"></div>
+          <span class="source" id="orders-source">/orders</span>
+        </article>
+        <article class="metric">
+          <h2>Total Products</h2>
+          <div class="value" id="products-count"></div>
+          <span class="source">/products</span>
+        </article>
+      </section>
+
+      <p class="loaded-at" id="loaded-at"></p>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 10 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

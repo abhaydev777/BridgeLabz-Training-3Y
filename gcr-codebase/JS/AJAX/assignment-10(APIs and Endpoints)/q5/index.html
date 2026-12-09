@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q5 - College Timetable Viewer | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .picker {
+      max-width: 320px;
+    }
+
+    .day-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+    }
+
+    .day-title h2 {
+      font-size: 1.15rem;
+    }
+
+    .lectures {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .lecture {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1rem;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .lecture time {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .lecture h3 {
+      font-size: 1rem;
+    }
+
+    .lecture p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 500px) {
+      .lecture {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="../index.html">&larr; All questions</a>
+      <h1>Q5 — College Timetable Viewer</h1>
+      <p>Pick a day to load its lectures from the API.</p>
+      <span class="endpoint">GET http://localhost:3005/timetable?day=&lt;day&gt;</span>
+    </header>
+
+    <main>
+      <section class="panel picker">
+        <label for="day">Day</label>
+        <select id="day">
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+        </select>
+      </section>
+
+      <section aria-live="polite">
+        <div class="day-title">
+          <h2 id="day-heading">Monday</h2>
+          <span class="badge" id="lecture-count"></span>
+        </div>
+
+        <div id="error" class="banner error" hidden></div>
+
+        <div id="loading" class="loading" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Loading timetable...</span>
+        </div>
+
+        <div id="lectures" class="lectures"></div>
+        <p id="empty" class="empty" hidden>No classes today.</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 10 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

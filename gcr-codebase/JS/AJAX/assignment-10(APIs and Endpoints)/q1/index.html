@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q1 - Real-Time Live Search | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .product-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+
+    .product-card .info {
+      padding: 0.75rem 0.9rem;
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+    }
+
+    .product-card .price {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      min-height: 1.3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="../index.html">&larr; All questions</a>
+      <h1>Q1 — Real-Time Live Search</h1>
+      <p>Results update as you type, using jQuery <code>$.ajax</code>.</p>
+      <span class="endpoint">GET http://localhost:3001/products?q=&lt;value&gt;</span>
+    </header>
+
+    <main>
+      <section class="panel">
+        <label for="search">Search products</label>
+        <input type="search" id="search" placeholder="Try: wireless, watch, ssd..." autocomplete="off">
+        <p class="meta" id="meta" aria-live="polite"></p>
+      </section>
+
+      <div id="error" class="banner error" hidden></div>
+
+      <div id="loading" class="loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Searching...</span>
+      </div>
+
+      <section id="results" class="results" aria-label="Search results"></section>
+      <p id="no-results" class="empty" hidden>No products found</p>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 10 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

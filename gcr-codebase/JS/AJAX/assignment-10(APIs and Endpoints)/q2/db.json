@@ -1,0 +1,40 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "name": "Riya Sharma",
+      "role": "Engineering Manager",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Aman Verma",
+      "role": "Frontend Developer",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "Neha Gupta",
+      "role": "Backend Developer",
+      "status": "inactive"
+    },
+    {
+      "id": 4,
+      "name": "Karan Mehta",
+      "role": "QA Engineer",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "name": "Sneha Iyer",
+      "role": "DevOps Engineer",
+      "status": "inactive"
+    },
+    {
+      "id": 6,
+      "name": "Vikram Singh",
+      "role": "Product Designer",
+      "status": "active"
+    }
+  ]
+}

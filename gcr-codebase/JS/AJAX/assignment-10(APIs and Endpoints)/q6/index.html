@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Abhay Pratap Singh">
+  <title>Q6 - Registration With Duplicate Check | Abhay Pratap Singh</title>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .layout .panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    #user-list {
+      list-style: none;
+    }
+
+    #user-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #user-list li:last-child {
+      border-bottom: none;
+    }
+
+    #user-list strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    #user-list span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      word-break: break-all;
+    }
+
+    #user-list li.new {
+      background: var(--success-soft);
+      border-radius: 6px;
+      padding-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="back-link" href="../index.html">&larr; All questions</a>
+      <h1>Q6 — User Registration With Duplicate Check</h1>
+      <p>Axios checks if the email already exists (GET) before creating the user (POST).</p>
+      <span class="endpoint">GET /users?email=… · POST http://localhost:3006/users</span>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Create an account</h2>
+        <div id="banner" class="banner" hidden role="status"></div>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" autocomplete="new-password" required minlength="6">
+            <span class="hint">At least 6 characters.</span>
+          </div>
+          <button type="submit" id="submit-btn">Register</button>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h2>Registered users <span class="badge" id="user-count"></span></h2>
+        <ul id="user-list"></ul>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <p>Assignment 10 · Abhay Pratap Singh</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
