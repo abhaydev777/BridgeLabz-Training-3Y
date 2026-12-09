@@ -1,0 +1,102 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Riya Sharma",
+      "rollNo": "BCA-101",
+      "course": "BCA",
+      "semester": "3",
+      "marks": {
+        "mathematics": 92,
+        "physics": 88,
+        "chemistry": 95,
+        "english": 90,
+        "computer": 97
+      }
+    },
+    {
+      "id": 2,
+      "name": "Aman Verma",
+      "rollNo": "BCA-102",
+      "course": "BCA",
+      "semester": "3",
+      "marks": {
+        "mathematics": 76,
+        "physics": 68,
+        "chemistry": 81,
+        "english": 72,
+        "computer": 85
+      }
+    },
+    {
+      "id": 3,
+      "name": "Neha Gupta",
+      "rollNo": "BCA-103",
+      "course": "BCA",
+      "semester": "3",
+      "marks": {
+        "mathematics": 64,
+        "physics": 58,
+        "chemistry": 70,
+        "english": 61,
+        "computer": 66
+      }
+    },
+    {
+      "id": 4,
+      "name": "Karan Mehta",
+      "rollNo": "BCA-104",
+      "course": "BCA",
+      "semester": "3",
+      "marks": {
+        "mathematics": 28,
+        "physics": 45,
+        "chemistry": 52,
+        "english": 40,
+        "computer": 38
+      }
+    },
+    {
+      "id": 5,
+      "name": "Sneha Iyer",
+      "rollNo": "BSC-201",
+      "course": "B.Sc CS",
+      "semester": "5",
+      "marks": {
+        "mathematics": 85,
+        "physics": 91,
+        "chemistry": 79,
+        "english": 88,
+        "computer": 93
+      }
+    },
+    {
+      "id": 6,
+      "name": "Rahul Das",
+      "rollNo": "BSC-202",
+      "course": "B.Sc CS",
+      "semester": "5",
+      "marks": {
+        "mathematics": 55,
+        "physics": 30,
+        "chemistry": 62,
+        "english": 48,
+        "computer": 59
+      }
+    },
+    {
+      "id": 7,
+      "name": "Ishita Roy",
+      "rollNo": "BSC-203",
+      "course": "B.Sc CS",
+      "semester": "5",
+      "marks": {
+        "mathematics": 71,
+        "physics": 77,
+        "chemistry": 69,
+        "english": 80,
+        "computer": 74
+      }
+    }
+  ]
+}
